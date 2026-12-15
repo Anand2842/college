@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { sendFullPaperConfirmationEmail, sendFullPaperAcceptedEmail } from '@/lib/email';
+import { isConferenceTheme } from '@/lib/conferenceThemes';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,6 +24,9 @@ export async function POST(request: Request) {
 
         if (!paperTitle || !fullName || !theme) {
             return NextResponse.json({ error: 'Paper title, author name and theme are required.' }, { status: 400 });
+        }
+        if (!isConferenceTheme(theme)) {
+            return NextResponse.json({ error: 'Please select one of the 9 conference themes.' }, { status: 400 });
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             return NextResponse.json({ error: 'A valid author email is required.' }, { status: 400 });

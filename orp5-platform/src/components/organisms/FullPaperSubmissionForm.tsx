@@ -28,17 +28,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/atoms/Button";
 import { createClient } from "@/utils/supabase/client";
+import { CONFERENCE_THEMES, themeLabel } from "@/lib/conferenceThemes";
 
 const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024; // 25 MB
-
-const CONFERENCE_THEMES = [
-  "Track 1: Barriers & Constraints Limiting System Expansion",
-  "Track 2: Policy, Certification & Market Ecosystems",
-  "Track 3: Climate Change Adaptation & Carbon-Neutrality",
-  "Track 4: Soil Health, Bio-inputs & Nutrient Dynamics",
-  "Track 5: Pest, Disease & Weed Management in Natural Rice",
-  "Track 6: Post-Harvest Processing, Value Addition & Economics"
-];
 
 interface UploadedDoc {
   file: File;
@@ -422,7 +414,7 @@ export function FullPaperSubmissionForm() {
             {/* Conference Theme */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
-                Conference Sub-theme / Track <span className="text-red-500">*</span>
+                Conference Theme <span className="text-red-500">*</span>
               </label>
               <select
                 name="theme"
@@ -432,7 +424,7 @@ export function FullPaperSubmissionForm() {
               >
                 {CONFERENCE_THEMES.map((theme) => (
                   <option key={theme} value={theme}>
-                    {theme}
+                    {themeLabel(theme)}
                   </option>
                 ))}
               </select>

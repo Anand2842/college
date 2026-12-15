@@ -3,34 +3,13 @@
 import { useState } from 'react';
 import { X, FilePlus2, Check, AlertCircle, Loader2, BookOpen, Upload } from 'lucide-react';
 import { createClient } from '@/utils/supabase/client';
+import { CONFERENCE_THEMES, themeLabel } from '@/lib/conferenceThemes';
 
 interface AddSubmissionModalProps {
     isOpen: boolean;
     onClose: () => void;
     onSuccess: (newSubmission: any) => void;
 }
-
-const CONFERENCE_THEMES = [
-    'Innovations and Emerging Technologies in Organic Rice Production Systems',
-    'Natural Farming Models for Sustainable Rice Production',
-    'Bio-inputs and Nutrient Management in Organic and Natural Farming',
-    'Crop Protection Strategies in Chemical-Free Rice Ecosystems',
-    'Varietal Evaluation and Breeding for Organic and Natural Farming',
-    'Post-Harvest Management, Processing and Value Addition in Organic Rice',
-    'Economics, Marketing, Supply Chain and Export Potential of Organic Rice',
-    'Policy Support, Institutional Framework and Capacity Building',
-    'Climate Resilience and Carbon Neutrality through Organic and Natural Rice Farming'
-];
-
-// Same tracks as the public Bio Web form (components/organisms/FullPaperSubmissionForm.tsx)
-const FULL_PAPER_THEMES = [
-    'Track 1: Barriers & Constraints Limiting System Expansion',
-    'Track 2: Policy, Certification & Market Ecosystems',
-    'Track 3: Climate Change Adaptation & Carbon-Neutrality',
-    'Track 4: Soil Health, Bio-inputs & Nutrient Dynamics',
-    'Track 5: Pest, Disease & Weed Management in Natural Rice',
-    'Track 6: Post-Harvest Processing, Value Addition & Economics'
-];
 
 // Uploads straight to Supabase Storage via a signed URL, the same way the public
 // paper form does (Vercel rejects request bodies over 4.5 MB).
@@ -87,7 +66,7 @@ export function AddSubmissionModal({ isOpen, onClose, onSuccess }: AddSubmission
     const [phone, setPhone] = useState('');
     const [institution, setInstitution] = useState('');
     const [category, setCategory] = useState('Oral Presentations');
-    const [theme, setTheme] = useState(CONFERENCE_THEMES[0]);
+    const [theme, setTheme] = useState<string>(CONFERENCE_THEMES[0]);
     const [abstractText, setAbstractText] = useState('');
     const [fileUrl, setFileUrl] = useState('');
     const [status, setStatus] = useState<'pending' | 'accepted' | 'revision' | 'rejected'>('accepted');
@@ -100,10 +79,6 @@ export function AddSubmissionModal({ isOpen, onClose, onSuccess }: AddSubmission
     const [plagiarismUrl, setPlagiarismUrl] = useState('');
     const isFullPaper = kind === 'fullpaper';
 
-    const switchKind = (next: 'abstract' | 'fullpaper') => {
-        setKind(next);
-        setTheme(next === 'fullpaper' ? FULL_PAPER_THEMES[0] : CONFERENCE_THEMES[0]);
-    };
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -262,7 +237,7 @@ export function AddSubmissionModal({ isOpen, onClose, onSuccess }: AddSubmission
                             <button
                                 key={value}
                                 type="button"
-                                onClick={() => switchKind(value)}
+                                onClick={() => setKind(value)}
                                 className={`px-3 py-2 rounded-lg text-xs font-semibold transition ${kind === value
                                     ? (value === 'fullpaper' ? 'bg-emerald-700 text-white' : 'bg-blue-600 text-white')
                                     : 'text-gray-300 hover:bg-gray-700'}`}
@@ -432,13 +407,9 @@ export function AddSubmissionModal({ isOpen, onClose, onSuccess }: AddSubmission
                                     onChange={e => setTheme(e.target.value)}
                                     className="w-full px-3.5 py-2.5 bg-gray-800/90 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-blue-500 transition text-xs"
                                 >
-                                    {isFullPaper
-                                        ? FULL_PAPER_THEMES.map(t => <option key={t} value={t}>{t}</option>)
-                                        : CONFERENCE_THEMES.map((t, idx) => (
-                                            <option key={idx} value={t}>
-                                                Theme {idx + 1}: {t}
-                                            </option>
-                                        ))}
+                                    {CONFERENCE_THEMES.map(t => (
+                                        <option key={t} value={t}>{themeLabel(t)}</option>
+                                    ))}
                                 </select>
                             </div>
                         </div>

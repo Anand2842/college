@@ -5,6 +5,59 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Search, Download, Eye, FileText, Clock, CheckCircle, XCircle, Trash2, X, Loader2, MessageSquare, Send, RefreshCw, FilePlus2, Filter } from 'lucide-react';
 import { AddSubmissionModal } from '@/components/admin/AddSubmissionModal';
+import { CONFERENCE_THEMES, isConferenceTheme, themeLabel } from '@/lib/conferenceThemes';
+
+// Moves a submission to one of the 9 official themes (no email, status unchanged).
+function ThemeEditor({ id, current, onSaved }: { id: string; current?: string; onSaved: (theme: string) => void }) {
+    const [value, setValue] = useState(isConferenceTheme(current) ? current : '');
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState('');
+
+    const save = async () => {
+        setSaving(true);
+        setError('');
+        try {
+            const res = await fetch(`/api/admin/submissions/${id}/theme`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ theme: value }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || 'Failed to update theme');
+            onSaved(value);
+        } catch (err: any) {
+            setError(err.message);
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    return (
+        <div className="space-y-2">
+            {!isConferenceTheme(current) && (
+                <div className="text-xs text-amber-300">Not an official theme: {current || '(none)'}</div>
+            )}
+            <div className="flex gap-2">
+                <select
+                    value={value}
+                    onChange={e => setValue(e.target.value)}
+                    className="flex-1 min-w-0 px-3 py-2 bg-gray-950 border border-gray-700 rounded-lg text-white text-xs focus:outline-none focus:border-blue-500"
+                >
+                    <option value="" disabled>Select one of the 9 themes...</option>
+                    {CONFERENCE_THEMES.map(t => <option key={t} value={t}>{themeLabel(t)}</option>)}
+                </select>
+                <button
+                    onClick={save}
+                    disabled={saving || !value || value === current}
+                    className="px-3 py-2 bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:text-gray-300 rounded-lg text-xs font-semibold transition"
+                >
+                    {saving ? 'Saving...' : 'Save theme'}
+                </button>
+            </div>
+            {error && <div className="text-xs text-red-400">{error}</div>}
+        </div>
+    );
+}
 
 function AdminCommentThread({ submissionId }: { submissionId: string }) {
     const [comments, setComments] = useState<any[]>([]);
@@ -666,8 +719,16 @@ export default function AdminSubmissionsPage() {
                                             </div>
                                         </div>
                                         <div>
-                                            <div className="text-gray-500 text-xs mb-1">Topic</div>
-                                            <div className="text-gray-200">{selectedSubmission.topic}</div>
+                                            <div className="text-gray-500 text-xs mb-1">Theme</div>
+                                            <ThemeEditor
+                                                key={selectedSubmission.id}
+                                                id={selectedSubmission.id}
+                                                current={selectedSubmission.topic}
+                                                onSaved={theme => {
+                                                    setSubmissions(prev => prev.map(s => s.id === selectedSubmission.id ? { ...s, topic: theme } : s));
+                                                    setSelectedSubmission(prev => prev ? { ...prev, topic: theme } : null);
+                                                }}
+                                            />
                                         </div>
                                         {(() => {
                                             const plagiarismMatch = selectedSubmission.abstract?.match(/Plagiarism Report:\s*(https?:\/\/[^\s\n\r]+)/i);

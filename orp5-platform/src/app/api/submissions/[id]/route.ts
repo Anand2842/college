@@ -4,11 +4,30 @@ import { revalidatePath } from 'next/cache';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { createClient } from '@/utils/supabase/server';
 
+// Returns the caller's role if they are signed in as staff (moderator/admin), else null.
+async function getStaffRole(allowed: string[]): Promise<string | null> {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return null;
+    const { data: profile } = await getSupabaseAdmin()
+        .from('profiles')
+        .select('role')
+        .eq('id', user.id)
+        .single();
+    return profile && allowed.includes(profile.role) ? profile.role : null;
+}
+
+const STAFF = ['moderator', 'admin', 'superadmin'];
+const ADMINS = ['admin', 'superadmin'];
+
 export async function GET(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        if (!(await getStaffRole(STAFF))) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
         const id = (await params).id;
         const supabaseAdmin = getSupabaseAdmin();
 
@@ -104,6 +123,11 @@ export async function PATCH(
         // ── STATUS UPDATE (moderator/admin action) ────────────────────────────
         if (!status) {
             return NextResponse.json({ error: 'Status or content update required' }, { status: 400 });
+        }
+
+        // Accept/reject/revision is a review decision (and emails the author): staff only.
+        if (!(await getStaffRole(STAFF))) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
         // PRE-FLIGHT: Verify exactly 1 row exists with this ID before updating
@@ -229,6 +253,9 @@ export async function DELETE(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        if (!(await getStaffRole(ADMINS))) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
         const id = (await params).id;
         const supabaseAdmin = getSupabaseAdmin();
 

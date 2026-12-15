@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { sendFullPaperConfirmationEmail } from '@/lib/email';
+import { isConferenceTheme } from '@/lib/conferenceThemes';
 
 const supabase = getSupabaseAdmin();
 
@@ -32,6 +33,13 @@ export async function POST(request: Request) {
                     { status: 400 }
                 );
             }
+        }
+
+        if (!isConferenceTheme(body.theme)) {
+            return NextResponse.json(
+                { error: 'Please select one of the 9 conference themes.' },
+                { status: 400 }
+            );
         }
 
         // Email validation
