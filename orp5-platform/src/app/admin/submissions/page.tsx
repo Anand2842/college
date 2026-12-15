@@ -583,7 +583,7 @@ export default function AdminSubmissionsPage() {
                                             <div>
                                                 <p className="font-bold">Bio Web Full Paper Workflow</p>
                                                 <p className="text-emerald-200/80 text-[11px] mt-0.5">
-                                                    Clicking <strong>Accept</strong> will formally approve the manuscript and automatically dispatch the official acceptance email with the SBI Bank Account details to collect the contributory publication fee (€50 / ₹6,000).
+                                                    Clicking <strong>Accept</strong> will formally approve the manuscript and automatically dispatch the official acceptance email with the SBI Bank Account details to collect the contributory publication fee ($50 / ₹6,000).
                                                 </p>
                                             </div>
                                         </div>
@@ -723,9 +723,7 @@ export default function AdminSubmissionsPage() {
             <AddSubmissionModal
                 isOpen={isAddModalOpen}
                 onClose={() => setIsAddModalOpen(false)}
-                onSuccess={(newSub) => {
-                    setSubmissions(prev => [newSub, ...prev]);
-                }}
+                onSuccess={() => fetchSubmissions()}
             />
         </div>
     );

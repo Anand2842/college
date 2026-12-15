@@ -431,7 +431,7 @@ export default function ModeratorSubmissionList({
                                             <div>
                                                 <p className="font-bold">Bio Web Full Paper Workflow</p>
                                                 <p className="text-emerald-800 text-[11px] mt-0.5">
-                                                    Clicking <strong>Accept</strong> will formally approve the manuscript and automatically dispatch the official acceptance email with the SBI Bank Account details to collect the contributory publication fee (€50 / ₹6,000).
+                                                    Clicking <strong>Accept</strong> will formally approve the manuscript and automatically dispatch the official acceptance email with the SBI Bank Account details to collect the contributory publication fee ($50 / ₹6,000).
                                                 </p>
                                             </div>
                                         </div>

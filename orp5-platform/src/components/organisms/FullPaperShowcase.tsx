@@ -15,7 +15,7 @@ import {
   Mail,
   CheckCircle2,
   Clock,
-  Euro
+  DollarSign
 } from "lucide-react";
 
 export function FullPaperShowcase() {
@@ -69,10 +69,10 @@ export function FullPaperShowcase() {
                 </div>
 
                 <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10 text-xs">
-                  <Euro size={16} className="text-rice-gold shrink-0 mt-0.5" />
+                  <DollarSign size={16} className="text-rice-gold shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-white block">Zero Upfront Submission Fee</span>
-                    <span className="text-white/70">Contributory fee (~€50 / ₹6,000) payable strictly upon acceptance</span>
+                    <span className="text-white/70">Contributory fee (US$ 50 / ₹6,000) payable strictly upon acceptance</span>
                   </div>
                 </div>
 

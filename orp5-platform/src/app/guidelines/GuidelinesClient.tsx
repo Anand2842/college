@@ -21,7 +21,7 @@ import {
   Mail,
   CheckCircle2,
   Clock,
-  Euro,
+  DollarSign,
   AlertTriangle,
   Layers,
   FileCheck,
@@ -146,10 +146,10 @@ export default function GuidelinesClient() {
 
           <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm hover:shadow transition-shadow">
             <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold mb-3">
-              <Euro size={18} />
+              <DollarSign size={18} />
             </div>
             <span className="text-[11px] text-gray-500 uppercase tracking-wider font-bold block">Contributory Charge</span>
-            <span className="text-lg font-serif font-bold text-gray-900 mt-0.5 block">€50 / ₹6,000</span>
+            <span className="text-lg font-serif font-bold text-gray-900 mt-0.5 block">US$ 50 / ₹6,000</span>
             <span className="text-xs text-emerald-700 font-semibold mt-1 block">Payable only if accepted</span>
           </div>
 

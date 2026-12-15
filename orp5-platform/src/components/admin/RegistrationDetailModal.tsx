@@ -55,7 +55,7 @@ export function RegistrationDetailModal({ registration, onClose, onUpdateStatus,
     const name = registration.full_name || registration.fullName || 'N/A';
     const fee = registration.fee_amount || registration.feeAmount || 0;
     const membershipType = registration.membership_type || registration.membershipType || 'Non-Member';
-    const currencySymbol = registration.currency === 'USD' ? '$' : '₹';
+    const currencySymbol = registration.currency === 'USD' || registration.currency === 'EUR' ? '$' : '₹';
     const statusCfg = STATUS_STYLES[registration.payment_status] || {
         label: registration.payment_status,
         icon: <Clock size={16} />,

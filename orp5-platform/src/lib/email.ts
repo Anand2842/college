@@ -730,7 +730,7 @@ export async function sendFullPaperConfirmationEmail(options: {
     currency: string;
 }) {
     const { to, authorName, paperTitle, ticketId, articleType, theme, amount, currency } = options;
-    const currencySymbol = currency === 'EUR' ? '€' : currency === 'USD' ? '$' : '₹';
+    const currencySymbol = currency === 'EUR' || currency === 'USD' ? '$' : '₹'; // foreign paper fee is US$ 50 (older rows say EUR)
 
     const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 620px; margin: 0 auto; color: #222; background: #faf9f5; padding: 24px; border-radius: 12px;">
@@ -820,7 +820,7 @@ export async function sendFullPaperAcceptedEmail(options: {
     currency: string;
 }) {
     const { to, authorName, paperTitle, ticketId, amount, currency } = options;
-    const currencySymbol = currency === 'EUR' ? '€' : currency === 'USD' ? '$' : '₹';
+    const currencySymbol = currency === 'EUR' || currency === 'USD' ? '$' : '₹'; // foreign paper fee is US$ 50 (older rows say EUR)
     const payUrl = `${SITE_URL}/registration/pay?id=${ticketId}`;
 
     const html = `
@@ -885,7 +885,7 @@ export async function sendFullPaperPaymentConfirmedEmail(options: {
     utrNumber?: string;
 }) {
     const { to, authorName, paperTitle, ticketId, amount, currency, utrNumber } = options;
-    const currencySymbol = currency === 'EUR' ? '€' : currency === 'USD' ? '$' : '₹';
+    const currencySymbol = currency === 'EUR' || currency === 'USD' ? '$' : '₹'; // foreign paper fee is US$ 50 (older rows say EUR)
     const statusUrl = `${SITE_URL}/ticket-status`;
     const receiptUrl = `${SITE_URL}/registration/success?id=${ticketId}`;
 

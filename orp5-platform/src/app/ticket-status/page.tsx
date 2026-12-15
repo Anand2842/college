@@ -162,7 +162,7 @@ function TrackPaperContent() {
         setTimeout(cleanup, 2000);
     };
 
-    const currencySymbol = result?.currency === 'EUR' ? '€' : result?.currency === 'USD' ? '$' : '₹';
+    const currencySymbol = result?.currency === 'EUR' || result?.currency === 'USD' ? '$' : '₹';
 
     return (
         <div className="container mx-auto max-w-3xl px-4 sm:px-6 relative z-20 mt-8 md:mt-10 pb-20">

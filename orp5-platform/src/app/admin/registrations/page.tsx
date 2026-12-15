@@ -449,7 +449,7 @@ export default function AdminRegistrationsPage() {
                                         <p className="text-red-300 font-bold mb-2">Amount Mismatches:</p>
                                         {misResult.mismatchDetails.map((m: any, i: number) => (
                                             <p key={i} className="text-xs text-red-200">
-                                                {m.ticketId} — Paid: {m.currency === 'USD' ? '$' : '₹'}{m.amountPaid} | Expected: {m.currency === 'USD' ? '$' : '₹'}{m.amountExpected}
+                                                {m.ticketId} — Paid: {m.currency === 'USD' || m.currency === 'EUR' ? '$' : '₹'}{m.amountPaid} | Expected: {m.currency === 'USD' || m.currency === 'EUR' ? '$' : '₹'}{m.amountExpected}
                                             </p>
                                         ))}
                                     </div>
@@ -525,9 +525,9 @@ export default function AdminRegistrationsPage() {
                                         <td className="p-4 text-xs capitalize">{reg.mode || '-'}</td>
                                         <td className="p-4 text-sm">
                                             <div>
-                                                <span className="font-bold">{reg.currency === 'USD' ? '$' : '₹'}{reg.fee_amount || reg.feeAmount || 0}</span>
+                                                <span className="font-bold">{reg.currency === 'USD' || reg.currency === 'EUR' ? '$' : '₹'}{reg.fee_amount || reg.feeAmount || 0}</span>
                                                 {reg.amount_paid_by_user != null && reg.amount_paid_by_user !== (reg.fee_amount || reg.feeAmount) && (
-                                                    <div className="text-xs text-red-400">Paid: {reg.currency === 'USD' ? '$' : '₹'}{reg.amount_paid_by_user}</div>
+                                                    <div className="text-xs text-red-400">Paid: {reg.currency === 'USD' || reg.currency === 'EUR' ? '$' : '₹'}{reg.amount_paid_by_user}</div>
                                                 )}
                                             </div>
                                         </td>
@@ -670,7 +670,7 @@ export default function AdminRegistrationsPage() {
                             <button
                                 onClick={submitOverride}
                                 disabled={overrideLoading || !overrideNote.trim()}
-                                className="flex-1 px-4 py-3 bg-green-600 hover:bg-green-500 disabled:bg-gray-600 disabled:text-gray-400 rounded-xl font-bold transition"
+                                className="flex-1 px-4 py-3 bg-green-600 hover:bg-green-500 disabled:bg-gray-600 disabled:text-gray-300 rounded-xl font-bold transition"
                             >
                                 {overrideLoading ? 'Saving...' : 'Confirm Paid ✓'}
                             </button>

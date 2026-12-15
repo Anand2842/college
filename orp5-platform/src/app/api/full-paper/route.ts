@@ -62,7 +62,7 @@ export async function POST(request: Request) {
         }
 
         const isIndian = body.nationality === 'indian';
-        const currency = body.currency || (isIndian ? 'INR' : 'EUR');
+        const currency = body.currency || (isIndian ? 'INR' : 'USD');
 
         // ── 2. Generate Unique Paper Submission ID ──────────────────
         // Ticket lookups assume one registration per ticket number, so re-draw until it's unused.

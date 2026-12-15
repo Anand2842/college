@@ -141,6 +141,8 @@ export async function PATCH(
         }
 
         // Sync with registrations table if this is a full paper
+        // (also picks up the author's fee/currency for the acceptance email)
+        let paperFee: { amount: number; currency: string } | null = null;
         try {
             const ticketMatch = data.abstract_text?.match(/Ref ID:\s*(ORP5-FP-[A-Z0-9-]+)/i);
             const ticketId = ticketMatch ? ticketMatch[1] : null;
@@ -154,6 +156,12 @@ export async function PATCH(
 
                 if (regRows && regRows.length > 0) {
                     const reg = regRows[0];
+                    const regData = reg.data as any;
+                    if (Number(regData?.fee_amount) > 0) {
+                        // Foreign fee is US$ 50; older records were saved as EUR.
+                        const cur = regData.currency === 'EUR' ? 'USD' : (regData.currency || 'INR');
+                        paperFee = { amount: Number(regData.fee_amount), currency: cur };
+                    }
                     const updatedData = {
                         ...(reg.data as any),
                         review_status: status,
@@ -186,8 +194,8 @@ export async function PATCH(
                         authorName: data.author_name || data.authors || 'Author',
                         paperTitle: data.title.replace(/^\[FULL PAPER\]\s*/i, ''),
                         ticketId: ticketId,
-                        amount: 6000,
-                        currency: 'INR'
+                        amount: paperFee?.amount ?? 6000,
+                        currency: paperFee?.currency ?? 'INR'
                     });
                 } else {
                     const { sendSubmissionStatusEmail } = await import('@/lib/email');

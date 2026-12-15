@@ -110,8 +110,8 @@ export function FullPaperSubmissionForm() {
   }, [submitError]);
 
   const feeAmount = formData.nationality === "indian" ? 6000 : 50;
-  const currency = formData.nationality === "indian" ? "INR" : "EUR";
-  const currencySymbol = formData.nationality === "indian" ? "₹" : "€";
+  const currency = formData.nationality === "indian" ? "INR" : "USD";
+  const currencySymbol = formData.nationality === "indian" ? "₹" : "$";
 
   const handleCopy = (text: string, fieldId: string) => {
     navigator.clipboard.writeText(text);
@@ -469,7 +469,7 @@ export function FullPaperSubmissionForm() {
                         : "text-gray-500 hover:text-gray-900"
                     }`}
                   >
-                    🌐 Foreign Author (€50 upon acceptance)
+                    🌐 Foreign Author (US$ 50 upon acceptance)
                   </button>
                 </div>
               </div>
